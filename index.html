@@ -594,35 +594,40 @@
                     </div>
                 </div>
 
-                <form id="contactForm" onsubmit="handleContactSubmit(event)">
-                    <div class="form-row">
-                        <div>
-                            <label for="senderName">Your Name</label>
-                            <input type="text" id="senderName" required placeholder="John Doe">
-                        </div>
-                        <div>
-                            <label for="senderEmail">Work Email</label>
-                            <input type="email" id="senderEmail" required placeholder="john@organization.org">
-                        </div>
-                    </div>
-                    <div>
-                        <label for="inquiryType">Engagement Type</label>
-                        <select id="inquiryType">
-                            <option value="Cloud & Infrastructure Consulting">Cloud &amp; Enterprise Infrastructure Consulting</option>
-                            <option value="Cybersecurity & Compliance Audit">Cybersecurity, Forensics &amp; Compliance Audit</option>
-                            <option value="International Event Technical Direction">International Conference / Hybrid Event Direction</option>
-                            <option value="UN / International Organization ICT Role">UN / International Organization ICT Leadership Role</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="messageBody">Project Scope or Role Details</label>
-                        <textarea id="messageBody" rows="4" required placeholder="Tell me about your infrastructure goals, timeline, or opportunity..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary" style="justify-content:center; width:100%; padding:14px;">
-                        Send Inquiry Directly
-                    </button>
-                    <div class="form-note">Opens your email client pre-addressed to khaleeq.rehman11@gmail.com</div>
-                </form>
+                <form action="https://web3forms.com" method="POST">
+    <input type="hidden" name="access_key" value="01432b85-3e41-40e0-9176-80438926b348">
+    <input type="hidden" name="subject" value="New Portfolio Inquiry for Khaleeq Ur Rehman">
+    <input type="hidden" name="from_name" value="Khaleeq Portfolio Website">
+
+    <div class="form-row">
+        <div>
+            <label for="senderName">Your Name</label>
+            <input type="text" id="senderName" name="name" required placeholder="John Doe">
+        </div>
+        <div>
+            <label for="senderEmail">Work Email</label>
+            <input type="email" id="senderEmail" name="email" required placeholder="john@organization.org">
+        </div>
+    </div>
+    <div>
+        <label for="inquiryType">Engagement Type</label>
+        <select id="inquiryType" name="engagement_type">
+            <option value="Cloud & Infrastructure Consulting">Cloud &amp; Enterprise Infrastructure Consulting</option>
+            <option value="Cybersecurity & Compliance Audit">Cybersecurity, Forensics &amp; Compliance Audit</option>
+            <option value="International Event Technical Direction">International Conference / Hybrid Event Direction</option>
+            <option value="UN / International Organization ICT Role">UN / International Organization ICT Leadership Role</option>
+        </select>
+    </div>
+    <div>
+        <label for="messageBody">Project Scope or Role Details</label>
+        <textarea id="messageBody" name="message" rows="4" required placeholder="Tell me about your infrastructure goals, timeline, or opportunity..."></textarea>
+    </div>
+    <button type="submit" class="btn-primary" style="justify-content:center; width:100%; padding:14px;">
+        Send Inquiry Directly
+    </button>
+    <div class="form-note">Direct encrypted delivery to khaleeq.rehman11@gmail.com</div>
+</form>
+
             </div>
         </div>
     </section>
