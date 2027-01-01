@@ -674,6 +674,7 @@
         try {
             const response = await fetch('https://web3forms.com', {
                 method: 'POST',
+                headers: { 'Accept': 'application/json' },
                 body: new FormData(contactForm)
             });
             const result = await response.json();
@@ -695,6 +696,7 @@
         }
     });
 </script>
+
 
 </body>
 </html>
