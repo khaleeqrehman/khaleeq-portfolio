@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khaleeq Ur Rehman | Senior ICT Architect, Cybersecurity & Cloud Lead</title>
+    <meta name="description" content="Khaleeq Ur Rehman — IT Officer & Technical Director at SAARC Energy Centre. 10+ years architecting Microsoft Azure/M365 infrastructure, cybersecurity (CEH, CHFI), and international hybrid summits.">
+    <style>
+        :root {
+            --bg-primary: #040914;
+            --bg-secondary: #091224;
+            --bg-card: rgba(17, 31, 60, 0.62);
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-accent: rgba(6, 182, 212, 0.45);
+            --cyan: #06B6D4;
+            --cyan-light: #67E8F9;
+            --blue: #3B82F6;
+            --emerald: #10B981;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --text-body: #CBD5E1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Sticky Header */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+            background: rgba(4, 9, 20, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .nav-inner {
+            height: 76px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-badge {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #040914; font-weight: 800; font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-name { color: var(--text-main); font-weight: 700; font-size: 17px; display: block; line-height: 1.1; }
+        .brand-sub { color: var(--cyan); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+        .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 500; color: var(--text-body); }
+        .nav-links a:hover { color: var(--cyan); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #040914; font-weight: 700; font-size: 14px;
+            padding: 11px 22px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px;
+            transition: transform 0.2s ease, opacity 0.2s ease; border: none; cursor: pointer;
+        }
+        .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main); font-weight: 600; font-size: 14px;
+            padding: 11px 22px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px;
+            transition: background 0.2s ease;
+        }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+        /* Hero */
+        .hero {
+            padding: 140px 0 84px;
+            background: radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.14) 0%, rgba(59, 130, 246, 0.05) 45%, transparent 75%);
+        }
+        .hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 48px; align-items: center; }
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 14px; border-radius: 999px;
+            background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3);
+            color: var(--cyan-light); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+        h1 {
+            font-size: clamp(34px, 4.5vw, 54px); font-weight: 800; color: var(--text-main);
+            line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 20px;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--cyan), #60A5FA);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-lead { font-size: 17px; color: var(--text-body); max-width: 640px; margin-bottom: 28px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+        .hero-badges {
+            display: flex; flex-wrap: wrap; gap: 20px; padding-top: 20px;
+            border-top: 1px solid var(--border-subtle); font-size: 13px; color: var(--text-muted); font-weight: 500;
+        }
+        .hero-badges span { display: inline-flex; align-items: center; gap: 6px; }
+
+        /* Executive Profile Card */
+        .exec-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 20px; padding: 24px; backdrop-filter: blur(12px);
+        }
+        .avatar-box {
+            aspect-ratio: 1 / 1; border-radius: 14px;
+            background: #0F1E3A;
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            position: relative; margin-bottom: 20px; overflow: hidden;
+        }
+        .avatar-box img {
+            width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
+        }
+        .location-bar {
+            position: absolute; bottom: 12px; left: 12px; right: 12px;
+            background: rgba(4, 9, 20, 0.88); backdrop-filter: blur(8px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px; padding: 8px 14px;
+            display: flex; justify-content: space-between; font-size: 12px;
+        }
+        .meta-row { display: flex; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .meta-row:last-of-type { border-bottom: none; }
+        .card-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+        .card-link-btn {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle);
+            border-radius: 10px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text-main);
+        }
+        .card-link-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+        /* Metrics Bar */
+        .metrics { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 40px 0; }
+        .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+        .metric-num { font-size: 36px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
+        .metric-title { font-size: 14px; font-weight: 600; color: var(--cyan); margin-top: 6px; }
+        .metric-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+        /* Sections */
+        section.pad { padding: 88px 0; }
+        .section-kicker { color: var(--cyan); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 8px; }
+        h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; color: var(--text-main); line-height: 1.2; margin-bottom: 12px; }
+        .section-desc { color: var(--text-muted); max-width: 680px; font-size: 16px; margin-bottom: 44px; }
+
+        /* Cards Grid */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 16px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .card:hover { border-color: var(--border-accent); transform: translateY(-3px); }
+        .card-icon {
+            width: 44px; height: 44px; border-radius: 10px;
+            background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.25);
+            color: var(--cyan); display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 14px; margin-bottom: 18px;
+        }
+        .card h3 { font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 10px; }
+        .card p { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
+        .card-tags { font-size: 12px; font-weight: 600; color: var(--cyan); padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+        /* Portfolio Filters */
+        .alt-bg { background: rgba(9, 18, 36, 0.72); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+        .filter-btn {
+            padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle); color: var(--text-body);
+            transition: all 0.2s ease;
+        }
+        .filter-btn.active { background: var(--cyan); color: #040914; border-color: var(--cyan); }
+        .badge-tag {
+            display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+            background: rgba(6, 182, 212, 0.12); color: var(--cyan-light); border: 1px solid rgba(6, 182, 212, 0.25);
+            margin-bottom: 12px;
+        }
+
+        /* Credentials */
+        .cred-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-left: 4px solid var(--cyan);
+            border-radius: 12px; padding: 22px;
+        }
+        .cred-issuer { font-size: 11px; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.06em; }
+        .cred-title { font-size: 17px; font-weight: 700; color: var(--text-main); margin: 6px 0; }
+        .cred-note { font-size: 13px; color: var(--text-muted); }
+
+        /* Experience Timeline */
+        .timeline { border-left: 2px solid rgba(6, 182, 212, 0.35); padding-left: 28px; display: flex; flex-direction: column; gap: 36px; max-width: 880px; }
+        .role-item { position: relative; }
+        .role-dot {
+            width: 14px; height: 14px; border-radius: 50%; background: var(--cyan);
+            position: absolute; left: -36px; top: 5px; box-shadow: 0 0 0 4px var(--bg-primary);
+        }
+        .role-dot.past { background: #475569; }
+        .role-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+        .role-title { font-size: 19px; font-weight: 700; color: var(--text-main); }
+        .role-date { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: rgba(6, 182, 212, 0.12); color: var(--cyan-light); }
+        .role-org { font-size: 14px; font-weight: 600; color: var(--cyan); margin: 4px 0 12px; }
+        .role-list { padding-left: 18px; color: var(--text-body); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+
+        /* Contact Box */
+        .contact-box {
+            background: var(--bg-card); border: 1px solid rgba(6, 182, 212, 0.25);
+            border-radius: 24px; padding: 44px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px;
+        }
+        .contact-info-list { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; font-size: 14px; }
+        .contact-item { display: flex; align-items: center; gap: 12px; color: var(--text-main); }
+        .contact-pill {
+            width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center; color: var(--cyan); font-weight: 700; font-size: 13px;
+        }
+        form { background: rgba(4, 9, 20, 0.65); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+        input, select, textarea {
+            width: 100%; padding: 12px 14px; border-radius: 10px;
+            background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+            color: var(--text-main); font-size: 14px; font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+        .form-note { font-size: 12px; color: var(--text-muted); text-align: center; }
+
+        footer { border-top: 1px solid var(--border-subtle); padding: 32px 0; text-align: center; font-size: 13px; color: var(--text-muted); }
+
+        @media (max-width: 960px) {
+            .hero-grid, .contact-box { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 600px) {
+            .grid-3, .form-row { grid-template-columns: 1fr; }
+            .contact-box { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="brand">
+                <div class="brand-badge">KR</div>
+                <div>
+                    <span class="brand-name">Khaleeq Ur Rehman</span>
+                    <span class="brand-sub">ICT &amp; Cloud Architect</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="#services">Solutions</a>
+                <a href="#impact">Diplomatic Portfolio</a>
+                <a href="#credentials">Credentials</a>
+                <a href="#experience">Leadership</a>
+            </nav>
+            <a href="#contact" class="btn-primary">Book Consultation</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    Available for Strategic Consulting &amp; International ICT Roles
+                </div>
+                <h1>
+                    Mission-Critical Cloud Architecture, <span class="gradient-text">Zero-Trust Security</span> &amp; Global Hybrid Operations.
+                </h1>
+                <p class="hero-lead">
+                    IT Officer &amp; Technical Director at an Intergovernmental Secretariat (<strong style="color:#fff;">SAARC Energy Centre</strong>) with 10+ years of experience securing sensitive enterprise data, deploying Microsoft Azure/M365 environments, and directing cross-border diplomatic summits across 5 countries.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-primary">Discuss a Project or Role &rarr;</a>
+                    <a href="#impact" class="btn-secondary">Explore International Portfolio</a>
+                </div>
+                <div class="hero-badges">
+                    <span>&#10003; EC-Council CHFI &amp; CEH</span>
+                    <span>&#10003; Microsoft Certified: Azure (AZ-104)</span>
+                    <span>&#10003; Master of Computer Science (MCS)</span>
+                </div>
+            </div>
+
+            <div class="exec-card">
+                <div class="avatar-box">
+                    <img src="data:image/jpeg;base64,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" alt="Khaleeq Ur Rehman — ICT & Cloud Architect">
+                    <div class="location-bar">
+                        <span style="color:#CBD5E1;">Islamabad, Pakistan</span>
+                        <span style="color:#10B981; font-weight:700;">Global Mobility</span>
+                    </div>
+                </div>
+                <div class="meta-row"><span style="color:#94A3B8;">Secretariat</span><strong style="color:#fff;">SAARC Energy Centre</strong></div>
+                <div class="meta-row"><span style="color:#94A3B8;">Mandate</span><strong style="color:#06B6D4;">IT Officer / Tech Director</strong></div>
+                <div class="meta-row"><span style="color:#94A3B8;">Experience</span><strong style="color:#fff;">10+ Years Enterprise ICT</strong></div>
+                <div class="card-links">
+                    <a href="https://www.linkedin.com/in/khaleequrrehman" target="_blank" rel="noopener noreferrer" class="card-link-btn">LinkedIn Profile</a>
+                    <a href="mailto:khaleeq.rehman11@gmail.com" class="card-link-btn">Direct Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="metrics">
+        <div class="container metrics-grid">
+            <div>
+                <div class="metric-num">10+</div>
+                <div class="metric-title">Years Enterprise ICT</div>
+                <div class="metric-sub">Intergovernmental &amp; Healthcare</div>
+            </div>
+            <div>
+                <div class="metric-num">5</div>
+                <div class="metric-title">Countries Deployed</div>
+                <div class="metric-sub">Nepal, Maldives, Sri Lanka, Bhutan, PK</div>
+            </div>
+            <div>
+                <div class="metric-num">31+</div>
+                <div class="metric-title">Regional Webinars Directed</div>
+                <div class="metric-sub">Cross-Border AV &amp; Continuity</div>
+            </div>
+            <div>
+                <div class="metric-num">100%</div>
+                <div class="metric-title">Zero-Downtime Execution</div>
+                <div class="metric-sub">3 SAARC Governing Board Sessions</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="pad">
+        <div class="container">
+            <span class="section-kicker">How I Deliver Value</span>
+            <h2>Enterprise Advisory &amp; Technical Solutions</h2>
+            <p class="section-desc">Turning complex infrastructure, regulatory compliance, and international broadcast challenges into resilient, zero-downtime systems.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <div class="card-icon">01</div>
+                        <h3>Cloud &amp; M365 Tenant Architecture</h3>
+                        <p>Microsoft Azure deployments, Enterprise M365 tenant administration, hybrid Active Directory integration, and automated off-site disaster recovery baselines.</p>
+                    </div>
+                    <div class="card-tags">Azure (AZ-104) &bull; Hybrid AD &bull; Zero-Downtime Migration</div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-icon">02</div>
+                        <h3>Cybersecurity, Forensics &amp; HIPAA</h3>
+                        <p>Vulnerability assessments, perimeter defense, digital forensic readiness, and strict data-protection governance for healthcare and institutional environments.</p>
+                    </div>
+                    <div class="card-tags">EC-Council CEH &amp; CHFI &bull; HIPAA &bull; Threat Defense</div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-icon">03</div>
+                        <h3>Diplomatic &amp; Hybrid Event Direction</h3>
+                        <p>Turn-key technical operations for international conferences, governing board summits, and multi-country hybrid workshops with two-way live AV broadcasting.</p>
+                    </div>
+                    <div class="card-tags">Two-Way Live AV &bull; Cross-Border Continuity</div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-icon">04</div>
+                        <h3>Enterprise Network &amp; Datacenter Ops</h3>
+                        <p>Lifecycle management of physical/virtual servers, LAN/WAN/WLAN routing topologies, SAN storage arrays, and enterprise CCTV/NVR surveillance systems.</p>
+                    </div>
+                    <div class="card-tags">Switch Routing &bull; Virtualization &bull; SAN Storage</div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-icon">05</div>
+                        <h3>IT Governance &amp; Procurement Strategy</h3>
+                        <p>Authoring rigid technical specifications (RFPs/ToRs), evaluating vendor bids on institutional procurement boards, and negotiating ISP/hardware SLAs.</p>
+                    </div>
+                    <div class="card-tags">Bid Evaluation &bull; Technical ToRs &bull; SLA Governance</div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-icon">06</div>
+                        <h3>Institutional Web &amp; Data Portals</h3>
+                        <p>Security hardening, content architecture, and high-availability controls for regional knowledge portals, WordPress ecosystems, and high-throughput databases.</p>
+                    </div>
+                    <div class="card-tags">Portal Security &bull; CMS Optimization &bull; Data Pipelines</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact" class="pad alt-bg">
+        <div class="container">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:28px;">
+                <div>
+                    <span class="section-kicker">Featured International Portfolio</span>
+                    <h2>SAARC Energy Centre: Technical Director (2024–2026)</h2>
+                    <p style="color:var(--text-muted); max-width:680px;">Directed cross-border hybrid infrastructure and on-site international workshops across <strong style="color:#fff;">Nepal, Maldives, Sri Lanka, Bhutan, and Pakistan</strong>.</p>
+                </div>
+                <a href="https://www.saarcenergy.org/programmes-2026/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Verify SEC Programmes &nearr;</a>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterProjects('all', this)">All Highlights</button>
+                <button class="filter-btn" onclick="filterProjects('workshops', this)">International Workshops (5)</button>
+                <button class="filter-btn" onclick="filterProjects('webinars', this)">Regional Webinars (31+)</button>
+                <button class="filter-btn" onclick="filterProjects('governance', this)">Governing Board &amp; Portals</button>
+            </div>
+
+            <div class="grid-3">
+                <div class="card portfolio-item" data-category="workshops">
+                    <div>
+                        <span class="badge-tag">Kathmandu, Nepal &bull; Dec 2026</span>
+                        <h3>Navigating Energy Transition in SAARC</h3>
+                        <p>Orchestrated on-site hybrid workshop infrastructure, multi-channel AV integration, and uninterrupted cross-border delegate connectivity in Kathmandu (14–16 Dec 2026).</p>
+                    </div>
+                    <div class="card-tags">On-Site Technical Director</div>
+                </div>
+
+                <div class="card portfolio-item" data-category="workshops">
+                    <div>
+                        <span class="badge-tag">Mal&eacute;, Maldives &bull; Dec 2026</span>
+                        <h3>Energy Management in Buildings</h3>
+                        <p>Led on-site ICT deployment, live two-way diplomatic webcasting, and real-time technical continuity for regional energy delegates in Mal&eacute; (1–3 Dec 2026).</p>
+                    </div>
+                    <div class="card-tags">On-Site Technical Director</div>
+                </div>
+
+                <div class="card portfolio-item" data-category="workshops">
+                    <div>
+                        <span class="badge-tag">Colombo, Sri Lanka &bull; Oct 2026</span>
+                        <h3>Renewable Energy Financial Modeling</h3>
+                        <p>Directed technical operations, specialized modeling workstation environments, and hybrid broadcasting for regional energy analysts in Colombo (5–7 Oct 2026).</p>
+                    </div>
+                    <div class="card-tags">On-Site Technical Director</div>
+                </div>
+
+                <div class="card portfolio-item" data-category="workshops">
+                    <div>
+                        <span class="badge-tag">Pakistan (2026) &amp; Bhutan (2025)</span>
+                        <h3>EV Infrastructure &amp; Bhutan Grid Design</h3>
+                        <p>Managed technical infrastructure for the EV Charging Infrastructure summit in Islamabad (Aug 2026) and Transmission System Optimization training for Bhutan (Oct 2025).</p>
+                    </div>
+                    <div class="card-tags">Regional Capacity Building</div>
+                </div>
+
+                <div class="card portfolio-item" data-category="webinars">
+                    <div>
+                        <span class="badge-tag">2024 – 2026 Regional Series</span>
+                        <h3>31+ Knowledge-Sharing Webinars</h3>
+                        <p>Produced 14 webinars in 2026, 11 in 2025, and 6 in 2024 covering Smart Grid Cybersecurity, Virtual Power Plants (VPP), Green Hydrogen, and Tariff Modeling.</p>
+                    </div>
+                    <div class="card-tags">End-to-End Hybrid Broadcasts</div>
+                </div>
+
+                <div class="card portfolio-item" data-category="governance">
+                    <div>
+                        <span class="badge-tag">Secretariat Governance</span>
+                        <h3>Governing Board &amp; SAARC Data Portal</h3>
+                        <p>Engineered secure hybrid communications for 3 Governing Board sessions, evaluated vendor bids on the Procurement Board, and hardened the regional Energy Data Portal.</p>
+                    </div>
+                    <div class="card-tags">100% Zero-Downtime SLA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="credentials" class="pad">
+        <div class="container">
+            <span class="section-kicker">Merit-Selected Global Credentials</span>
+            <h2>Certifications &amp; Academic Foundation</h2>
+            <p class="section-desc">Awarded fully funded international certifications on a competitive competency basis via PSEB and GIZ international frameworks.</p>
+
+            <div class="grid-3">
+                <div class="cred-card">
+                    <div class="cred-issuer">EC-Council &bull; Digital Forensics</div>
+                    <div class="cred-title">Computer Hacking Forensic Investigator (CHFI)</div>
+                    <div class="cred-note">Fully Funded via PSEB &bull; Credential ID: ECC2718935604</div>
+                </div>
+
+                <div class="cred-card">
+                    <div class="cred-issuer">EC-Council &bull; Offensive Security</div>
+                    <div class="cred-title">Certified Ethical Hacker (CEH)</div>
+                    <div class="cred-note">Fully Funded on Competency Basis via PSEB</div>
+                </div>
+
+                <div class="cred-card">
+                    <div class="cred-issuer">Microsoft Certified &bull; Cloud</div>
+                    <div class="cred-title">Azure Administrator Associate (AZ-104)</div>
+                    <div class="cred-note">Fully Funded on Competency Basis via GIZ</div>
+                </div>
+
+                <div class="cred-card">
+                    <div class="cred-issuer">GIZ International Frameworks</div>
+                    <div class="cred-title">Advanced Cybersecurity Training</div>
+                    <div class="cred-note">Sponsored by Deutsche Gesellschaft f&uuml;r Internationale Zusammenarbeit</div>
+                </div>
+
+                <div class="cred-card">
+                    <div class="cred-issuer">Postgraduate Degree (Attested)</div>
+                    <div class="cred-title">Master of Computer Science (MCS)</div>
+                    <div class="cred-note">PMAS Arid Agriculture University &bull; CGPA: 3.63 / 4.00</div>
+                </div>
+
+                <div class="cred-card">
+                    <div class="cred-issuer">Undergraduate &amp; Specializations</div>
+                    <div class="cred-title">BSc Mathematics &amp; Computer Science</div>
+                    <div class="cred-note">University of Sargodha + NTB Web Development &amp; Networking</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="pad alt-bg">
+        <div class="container">
+            <span class="section-kicker">Career Progression</span>
+            <h2>10+ Years of Enterprise ICT Leadership</h2>
+            <p class="section-desc">Consistent delivery across intergovernmental diplomacy, HIPAA-regulated healthcare systems, and enterprise cloud infrastructure.</p>
+
+            <div class="timeline">
+                <div class="role-item">
+                    <span class="role-dot"></span>
+                    <div class="role-header">
+                        <div class="role-title">IT Officer / Computer Operations Officer (GSS-II)</div>
+                        <span class="role-date">May 2024 – Present</span>
+                    </div>
+                    <div class="role-org">SAARC Energy Centre (Intergovernmental Secretariat) &bull; Islamabad, Pakistan</div>
+                    <ul class="role-list">
+                        <li>Direct central ICT infrastructure, on-premises servers, LANs, and organizational Microsoft 365 enterprise tenants with zero service interruption.</li>
+                        <li>Lead technical operations for international workshops across 5 countries, 3 Governing Board meetings, and 31+ regional webinars.</li>
+                        <li>Advise the institutional Procurement Board on vendor bid evaluations, technical specifications, and ICT expenditure governance.</li>
+                    </ul>
+                </div>
+
+                <div class="role-item">
+                    <span class="role-dot past"></span>
+                    <div class="role-header">
+                        <div class="role-title">Data Systems &amp; Information Management Specialist</div>
+                        <span class="role-date">May 2023 – May 2024</span>
+                    </div>
+                    <div class="role-org">Bellmedex Pvt. Ltd. &bull; Islamabad, Pakistan</div>
+                    <ul class="role-list">
+                        <li>Supervised high-volume electronic health record pipelines and transaction databases bridging public and private healthcare entities.</li>
+                        <li>Enforced strict data protection controls aligned with HIPAA confidentiality and regulatory standards.</li>
+                    </ul>
+                </div>
+
+                <div class="role-item">
+                    <span class="role-dot past"></span>
+                    <div class="role-header">
+                        <div class="role-title">Independent IT Infrastructure Consultant</div>
+                        <span class="role-date">May 2022 – May 2023</span>
+                    </div>
+                    <div class="role-org">Technical Systems Specialist &bull; Islamabad, Pakistan</div>
+                    <ul class="role-list">
+                        <li>Architected enterprise network topologies, SAN storage, server deployments, and automated off-site disaster recovery backups for commercial and educational institutions.</li>
+                    </ul>
+                </div>
+
+                <div class="role-item">
+                    <span class="role-dot past"></span>
+                    <div class="role-header">
+                        <div class="role-title">Enterprise Systems &amp; Cloud Operations Foundation</div>
+                        <span class="role-date">2015 – 2022</span>
+                    </div>
+                    <div class="role-org">Creative Web Solutions &bull; Global Campus 92 (USA/UK/Canada Ops) &bull; IIES &bull; Zeb Fortunes</div>
+                    <ul class="role-list">
+                        <li>7+ years managing corporate switch routing, IP surveillance, zero-downtime OS migrations, remote M365 endpoints across North America/UK time zones, and ISP SLAs.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="pad">
+        <div class="container">
+            <div class="contact-box">
+                <div>
+                    <span class="section-kicker">Initiate Contact</span>
+                    <h2>Ready to Secure &amp; Scale Your Infrastructure?</h2>
+                    <p style="color:var(--text-muted); font-size:15px;">
+                        Available for cloud architecture consulting, cybersecurity audits, international conference technical direction, or global ICT leadership roles.
+                    </p>
+                    <div class="contact-info-list">
+                        <a href="mailto:khaleeq.rehman11@gmail.com" class="contact-item">
+                            <span class="contact-pill">@</span>
+                            <span>khaleeq.rehman11@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/khaleequrrehman" target="_blank" rel="noopener noreferrer" class="contact-item">
+                            <span class="contact-pill">in</span>
+                            <span>linkedin.com/in/khaleequrrehman</span>
+                        </a>
+                        <div class="contact-item">
+                            <span class="contact-pill">PK</span>
+                            <span>Islamabad, Pakistan (Open to Global Relocation)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <div class="form-row">
+                        <div>
+                            <label for="senderName">Your Name</label>
+                            <input type="text" id="senderName" required placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label for="senderEmail">Work Email</label>
+                            <input type="email" id="senderEmail" required placeholder="john@organization.org">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="inquiryType">Engagement Type</label>
+                        <select id="inquiryType">
+                            <option value="Cloud & Infrastructure Consulting">Cloud &amp; Enterprise Infrastructure Consulting</option>
+                            <option value="Cybersecurity & Compliance Audit">Cybersecurity, Forensics &amp; Compliance Audit</option>
+                            <option value="International Event Technical Direction">International Conference / Hybrid Event Direction</option>
+                            <option value="UN / International Organization ICT Role">UN / International Organization ICT Leadership Role</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="messageBody">Project Scope or Role Details</label>
+                        <textarea id="messageBody" rows="4" required placeholder="Tell me about your infrastructure goals, timeline, or opportunity..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="justify-content:center; width:100%; padding:14px;">
+                        Send Inquiry Directly
+                    </button>
+                    <div class="form-note">Opens your email client pre-addressed to khaleeq.rehman11@gmail.com</div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            &copy; 2027 Khaleeq Ur Rehman. All rights reserved. | Built for Global Enterprise &amp; Diplomatic ICT Excellence.
+        </div>
+    </footer>
+
+    <script>
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.portfolio-item').forEach(item => {
+                item.style.display = (category === 'all' || item.dataset.category === category) ? 'flex' : 'none';
+            });
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const type = document.getElementById('inquiryType').value;
+            const msg = document.getElementById('messageBody').value.trim();
+            const subject = encodeURIComponent(`[Portfolio Inquiry] ${type} — from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry Type: ${type}\n\nDetails:\n${msg}`);
+            window.location.href = `mailto:khaleeq.rehman11@gmail.com?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
